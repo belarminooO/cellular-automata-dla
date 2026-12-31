@@ -47,22 +47,20 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
+**Cellular Automata & Fractal Growth** brings together two classic simulations about the same idea: very simple local rules can create complex global patterns. No line of the code describes the final shapes; they appear on their own.
+
+The first one is a version of Conway's **Game of Life** with colour and sound. Each new cell takes the most common colour around it, so the colonies mix and compete, and births play MIDI notes. The second one is **Diffusion-Limited Aggregation (DLA)**, the process behind snowflakes, corals and mineral deposits: particles wander at random and stick to the structure they touch, until it becomes a branched fractal.
+
+The project was developed from scratch in **2024** for the *Modelling and Simulation of Natural Systems (Modelação e Simulação de Sistemas Naturais)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, in collaboration with **Tiago Chinita**.
+
 <div align="center">
-  <a href="preview/dla.mp4"><img src="preview/dla.gif" alt="Diffusion-Limited Aggregation demo" width="800"></a>
+  <a href="preview/dla.mp4"><img src="preview/dla.webp" alt="Diffusion-Limited Aggregation: a fractal grows particle by particle" width="800"></a>
   <br>
   <a href="preview/dla.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-This repository contains **Cellular Automata & Fractal Growth**, an academic project developed from scratch in **2024** for the *Modelling and Simulation of Natural Systems (Modelação e Simulação de Sistemas Naturais)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, in collaboration with **Tiago Chinita**.
-
-The primary goal of this project is to show how simple local rules create complex global patterns.
-
 > [!NOTE]
 > The project was revised after the course: it runs on any computer, has more controls and includes automated tests.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
 
 ### Built With
 
@@ -75,15 +73,30 @@ The primary goal of this project is to show how simple local rules create comple
 
 ### Features & Key Highlights
 
-**Game of Life:** a 50 x 50 grid that wraps around the edges. New cells take the most common colour around them, and births play MIDI notes.
+**Game of Life with Colour:** a 50 x 50 grid that wraps around the edges, so there are no borders. A new cell takes the most common colour around it.
 
 <div align="center">
-  <a href="preview/game-of-life.mp4"><img src="preview/game-of-life.gif" alt="Game of Life demo" width="800"></a>
+  <a href="preview/game-of-life.mp4"><img src="preview/game-of-life.webp" alt="Game of Life: coloured colonies" width="800"></a>
   <br>
   <a href="preview/game-of-life.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-**Diffusion-Limited Aggregation:** 200 particles walk at random and stick to the structure they touch, which grows into a fractal. Each particle that sticks is replaced by a new one.
+**Generative Sound:** births play MIDI notes, so each evolution has its own sound.
+
+**Edit and Load:** click to change a cell, create a random grid, load a pattern from a text file, pause and advance one generation at a time.
+
+**Diffusion-Limited Aggregation:** 200 particles walk at random and stick to the structure they touch. Each particle that sticks is replaced by a new one.
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><img src="preview/dla-start.png" alt="First particles" width="390"><br><em>First particles</em></td>
+      <td align="center"><img src="preview/dla-end.png" alt="After more than 2,000 particles" width="390"><br><em>After more than 2,000 particles</em></td>
+    </tr>
+  </table>
+</div>
+
+**Adjustable Stickiness:** the probability of sticking changes during the simulation, together with its speed. The values are shown on the screen.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -118,6 +131,8 @@ Birth with six neighbours is an extension of the classic rules, known as HighLif
 * **Two-step updates:** the next generation must be calculated before any cell changes.
 * **Emergence:** a branched structure appears with no rule that describes it.
 * **Probability as a control:** a lower stickiness lets particles go deeper and makes the structure denser.
+* **Growth has a front:** particles touch the ends of the branches first, and that is why the structure stays open instead of becoming a full disc.
+* **Edges are a decision:** joining opposite sides of the grid removes the border effects of a small world.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
