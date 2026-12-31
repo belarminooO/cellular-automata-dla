@@ -46,7 +46,6 @@ public class DLA implements IProcessingApp {
                     }
                 }
             }
-            System.out.println("Stopped = " + Walker.num_stopped + " Wander = " + Walker.num_wanders);
         }
 
         walkers.addAll(newWalkers);
@@ -54,6 +53,13 @@ public class DLA implements IProcessingApp {
         for (Walker w : walkers) {
             w.display(p);
         }
+
+        // Informacao no canto da janela, em vez da consola
+        p.fill(0);
+        p.textSize(14);
+        p.text("Aggregated: " + Walker.num_stopped + "   Wandering: " + Walker.num_wanders
+                + "   Stickiness: " + PApplet.nf(stickinessProbability, 1, 1)
+                + "   Steps/frame: " + NUM_STEPS_PER_FRAME, 12, 22);
     }
 
     @Override
@@ -65,18 +71,19 @@ public class DLA implements IProcessingApp {
     public void keyPressed(PApplet p) {
         if (p.key == ' ') {
             walkers.clear();
+            Walker.resetCounters();
             setup(p);
             System.out.println("Simulation restarted!");
         }
 
         if (p.key == '+') {
             NUM_STEPS_PER_FRAME += 1;
-            System.out.println("Speed increased: " + NUM_STEPS_PER_FRAME + " fps");
+            System.out.println("Speed increased: " + NUM_STEPS_PER_FRAME + " steps per frame");
         }
 
         if (p.key == '-') {
             NUM_STEPS_PER_FRAME = Math.max(1, NUM_STEPS_PER_FRAME - 1);
-            System.out.println("Speed decreased: " + NUM_STEPS_PER_FRAME + " fps");
+            System.out.println("Speed decreased: " + NUM_STEPS_PER_FRAME + " steps per frame");
         }
 
         if (p.key == 'M' || p.key == 'm') {

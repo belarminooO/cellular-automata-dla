@@ -3,6 +3,8 @@ package GameOfLife;
 import javax.sound.midi.*;
 import processing.core.PApplet;
 
+import java.io.InputStream;
+
 public class CellularAutomata {
     private int nrows;
     private int ncols;
@@ -38,7 +40,10 @@ public class CellularAutomata {
     }
 
     private void playNote(int note, int velocity) {
-        channels[0].noteOn(note, velocity);
+        // Sem dispositivo MIDI a simulacao continua, mas sem som
+        if (channels != null) {
+            channels[0].noteOn(note, velocity);
+        }
     }
 
     private int getPentatonicNoteFromRow(int row) {
@@ -46,19 +51,18 @@ public class CellularAutomata {
         return pentatonicScale[row % pentatonicScale.length];
     }
 
+    /**
+     * Le o estado inicial de um ficheiro que esta na pasta src (linhas "linha coluna estado")
+     */
     public void initFromFile(String filePath) {
-        try {
-
-            String[] lines = p.loadStrings(filePath);
-
-
-            for (int i = 0; i < nrows; i++) {
-                for (int j = 0; j < ncols; j++) {
-                    cells[i][j].setState(0);
-                    cells[i][j].setColor(p.color(255));
-                }
+        try (InputStream in = getClass().getClassLoader().getResourceAsStream(filePath)) {
+            if (in == null) {
+                System.out.println("Ficheiro nao encontrado: " + filePath);
+                return;
             }
 
+            String[] lines = PApplet.loadStrings(in);
+            clear();
 
             for (String line : lines) {
                 String[] values = line.split(" ");
@@ -84,6 +88,42 @@ public class CellularAutomata {
             System.out.println("Erro ao carregar o arquivo");
             e.printStackTrace();
         }
+    }
+
+    public void clear() {
+        for (int i = 0; i < nrows; i++) {
+            for (int j = 0; j < ncols; j++) {
+                cells[i][j].setState(0);
+                cells[i][j].setColor(p.color(255));
+            }
+        }
+    }
+
+    public void toggle(int x, int y) {
+        int row = y / cellHeight;
+        int col = x / cellWidth;
+
+        if (row < 0 || row >= nrows || col < 0 || col >= ncols) {
+            return;
+        }
+
+        Cell cell = cells[row][col];
+        cell.setState(1 - cell.getState());
+        cell.setColor(cell.getState() == 1 ? p.color(p.random(255), p.random(255), p.random(255)) : p.color(255));
+    }
+
+    public int countAlive() {
+        int alive = 0;
+        for (Cell[] line : cells) {
+            for (Cell cell : line) {
+                alive += cell.getState();
+            }
+        }
+        return alive;
+    }
+
+    public Cell getCell(int row, int col) {
+        return cells[row][col];
     }
 
     public int getCellWidth() {
@@ -222,7 +262,7 @@ public class CellularAutomata {
     public void initRandom() {
         for (int i = 0; i < nrows; i++) {
             for (int j = 0; j < ncols; j++) {
-                int state = Math.random() < 0.5 ? 0 : 1;
+                int state = p.random(1) < 0.5 ? 0 : 1;
                 cells[i][j].setState(state);
                 if (state == 1) {
                     cells[i][j].setColor(p.color(p.random(255), p.random(255), p.random(255)));

@@ -34,6 +34,11 @@ public class Walker {
 
     }
 
+    public static void resetCounters() {
+        num_wanders = 0;
+        num_stopped = 0;
+    }
+
     public State getState() {
         return state;
     }
@@ -69,7 +74,7 @@ public class Walker {
     }
 
     public void wander(PApplet p, float speed) {
-        PVector step = PVector.random2D();
+        PVector step = PVector.random2D().mult(speed);
         pos.add(step);
         pos.lerp(new PVector(p.width/2, p.height/2),0.0002f);
         pos.x = PApplet.constrain(pos.x,0,p.width);
