@@ -59,9 +59,6 @@ The project was developed from scratch in **2024** for the *Modelling and Simula
   <a href="preview/dla.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-> [!NOTE]
-> The project was revised after the course: it runs on any computer, has more controls and includes automated tests.
-
 ### Built With
 
 * ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
