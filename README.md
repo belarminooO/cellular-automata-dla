@@ -10,9 +10,9 @@
     <a href="#about-the-project"><strong>Explore the Documentation »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/belarminooO/MSSN_TP1/issues">Report Bug</a>
+    <a href="https://github.com/belarminooO/cellular-automata-dla/issues">Report Bug</a>
     ·
-    <a href="https://github.com/belarminooO/MSSN_TP1/issues">Request Feature</a>
+    <a href="https://github.com/belarminooO/cellular-automata-dla/issues">Request Feature</a>
   </p>
 </div>
 
@@ -134,8 +134,8 @@ Birth with six neighbours is an extension of the classic rules, known as HighLif
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/belarminooO/MSSN_TP1.git
-   cd MSSN_TP1
+   git clone https://github.com/belarminooO/cellular-automata-dla.git
+   cd cellular-automata-dla
    ```
 2. Open one of the simulations
    ```bash
@@ -173,7 +173,7 @@ Birth with six neighbours is an extension of the classic rules, known as HighLif
 
 Belarmino Sacate - [LinkedIn Profile](https://www.linkedin.com/in/belarmino-sacate-1b830037b/) - [GitHub Profile](https://github.com/belarminooO)
 
-Project Link: [https://github.com/belarminooO/MSSN_TP1](https://github.com/belarminooO/MSSN_TP1)
+Project Link: [https://github.com/belarminooO/cellular-automata-dla](https://github.com/belarminooO/cellular-automata-dla)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
